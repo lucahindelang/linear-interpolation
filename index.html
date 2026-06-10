@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lineare Interpolation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="panel controls-panel" aria-label="Eingabe">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Numerik Werkzeug</p>
+              <h1>Lineare Interpolation</h1>
+            </div>
+            <button id="loadExampleBtn" class="icon-button" type="button" title="Beispiel laden" aria-label="Beispiel laden">
+              <span aria-hidden="true">&#8634;</span>
+            </button>
+          </div>
+
+          <div class="input-grid" id="inputGrid">
+            <label>
+              x0
+              <input id="x0" type="number" step="any" />
+            </label>
+            <label>
+              y0
+              <input id="y0" type="number" step="any" />
+            </label>
+            <label>
+              x1
+              <input id="x1" type="number" step="any" />
+            </label>
+            <label>
+              y1
+              <input id="y1" type="number" step="any" />
+            </label>
+            <label class="full-width">
+              Gesuchter x-Wert
+              <input id="x" type="number" step="any" />
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <button id="calculateBtn" type="button">Berechnen</button>
+            <button id="swapBtn" type="button" class="secondary">Punkte tauschen</button>
+            <button id="resetBtn" type="button" class="secondary">Zuruecksetzen</button>
+          </div>
+
+          <div class="formula-box">
+            <p class="formula-title">Formel</p>
+            <pre>y = y0 + (x - x0) * (y1 - y0) / (x1 - x0)</pre>
+          </div>
+        </aside>
+
+        <section class="panel output-panel" aria-label="Ausgabe">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Ergebnis</p>
+              <h2>Interpolation</h2>
+            </div>
+            <button id="copyBtn" type="button" class="secondary">Kopieren</button>
+          </div>
+
+          <div class="result-grid">
+            <div>
+              <span>Interpolierter y-Wert</span>
+              <strong id="resultY">-</strong>
+            </div>
+            <div>
+              <span>Steigung k</span>
+              <strong id="resultK">-</strong>
+            </div>
+            <div>
+              <span>Offset d</span>
+              <strong id="resultD">-</strong>
+            </div>
+          </div>
+
+          <div class="status-wrap">
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="chart-wrap">
+            <h3>Grafik</h3>
+            <p class="table-info">Koordinatensystem</p>
+            <canvas id="chartCanvas" class="chart-canvas" width="900" height="340" aria-label="Grafik der linearen Interpolation"></canvas>
+          </div>
+
+          <div class="table-wrap">
+            <h3>Wertetabelle</h3>
+            <p class="table-info">Punkte zwischen x0 und x1</p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nr.</th>
+                    <th>x</th>
+                    <th>y</th>
+                  </tr>
+                </thead>
+                <tbody id="resultTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="report-wrap">
+            <h3>Textausgabe</h3>
+            <pre id="reportOutput" class="report-output"></pre>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
